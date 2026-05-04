@@ -1,0 +1,16 @@
+{
+  "placeholderImages": [
+    {
+      "id": "hero-learning",
+      "description": "A focused college student studying with books and a laptop in a modern library setting",
+      "imageUrl": "https://picsum.photos/seed/study-hero-v3/1200/800",
+      "imageHint": "student study"
+    },
+    {
+      "id": "subject-computer",
+      "description": "A organized desk with an open textbook and a digital tablet for learning",
+      "imageUrl": "https://picsum.photos/seed/study-subject-v3/400/300",
+      "imageHint": "library study"
+    }
+  ]
+}

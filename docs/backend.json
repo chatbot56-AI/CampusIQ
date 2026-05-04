@@ -1,0 +1,804 @@
+
+{
+  "entities": {
+    "UserProfile": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "UserProfile",
+      "type": "object",
+      "description": "Represents a student's profile and academic details within CampusIQ. This entity stores core user information required for personalized learning.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the UserProfile entity."
+        },
+        "firstName": {
+          "type": "string",
+          "description": "The first name of the student."
+        },
+        "lastName": {
+          "type": "string",
+          "description": "The last name of the student."
+        },
+        "email": {
+          "type": "string",
+          "description": "The email address of the student, used for login and analytics.",
+          "format": "email"
+        },
+        "year": {
+          "type": "string",
+          "description": "The academic year the student is currently enrolled in (e.g., '1st Year', '2nd Year', '3rd Year', '4th Year')."
+        },
+        "branch": {
+          "type": "string",
+          "description": "The academic branch or department the student belongs to (e.g., 'Computer Engineering', 'Mechanical Engineering')."
+        },
+        "semester": {
+          "type": "string",
+          "description": "The academic semester the student is currently in (e.g., '1st Semester', '3rd Semester', '7th Semester')."
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp indicating when the user profile was created.",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Timestamp indicating when the user profile was last updated.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "email",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserStats": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "UserStats",
+      "type": "object",
+      "description": "Aggregate statistics for a user's dashboard.",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Reference to the owner of these statistics."
+        },
+        "topicsMastered": {
+          "type": "number"
+        },
+        "learningStreak": {
+          "type": "number"
+        },
+        "averageQuizScore": {
+          "type": "number"
+        },
+        "timeStudied": {
+          "type": "number"
+        }
+      }
+    },
+    "ActiveSubject": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "ActiveSubject",
+      "type": "object",
+      "description": "Represents a subject that a student has actively enrolled in and is currently studying.",
+      "properties": {
+        "subjectId": {
+          "type": "string"
+        },
+        "subjectName": {
+          "type": "string"
+        },
+        "progressTracker": {
+          "type": "number"
+        },
+        "lastAccessed": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "subjectId",
+        "subjectName",
+        "progressTracker",
+        "lastAccessed"
+      ]
+    },
+    "Subject": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Subject",
+      "type": "object",
+      "description": "Represents an academic subject offered within a specific year, branch, and semester.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Subject entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the subject (e.g., 'Database Management Systems', 'Data Structures')."
+        },
+        "description": {
+          "type": "string",
+          "description": "A brief description of the subject content."
+        },
+        "academicYear": {
+          "type": "string",
+          "description": "The academic year this subject is typically taught in (e.g., '2nd Year'). (Relationship: Year 1:N Subject)"
+        },
+        "academicBranch": {
+          "type": "string",
+          "description": "The academic branch this subject belongs to (e.g., 'Computer Engineering'). (Relationship: Branch 1:N Subject)"
+        },
+        "academicSemester": {
+          "type": "string",
+          "description": "The academic semester this subject is offered in (e.g., '3rd Semester'). (Relationship: Semester 1:N Subject)"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp indicating when the subject record was created.",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Timestamp indicating when the subject record was last updated.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "description",
+        "academicYear",
+        "academicBranch",
+        "academicSemester",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Unit": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Unit",
+      "type": "object",
+      "description": "Represents a major section or module within an academic subject.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Unit entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the unit (e.g., 'Database Normalization', 'Trees and Graphs')."
+        },
+        "description": {
+          "type": "string",
+          "description": "A brief description of the unit's content."
+        },
+        "subjectId": {
+          "type": "string",
+          "description": "Reference to the Subject this unit belongs to. (Relationship: Subject 1:N Unit)"
+        },
+        "order": {
+          "type": "number",
+          "description": "The numerical order of the unit within its parent subject."
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp indicating when the unit record was created.",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Timestamp indicating when the unit record was last updated.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "description",
+        "subjectId",
+        "order",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Topic": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Topic",
+      "type": "object",
+      "description": "Represents the smallest learnable chunk of syllabus content within a unit.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Topic entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the topic (e.g., 'First Normal Form (1NF)', 'Binary Search Trees')."
+        },
+        "description": {
+          "type": "string",
+          "description": "A brief description or summary of the topic."
+        },
+        "content": {
+          "type": "string",
+          "description": "The raw syllabus content for this topic, which AI processes to generate learning activities. Can be in markdown, HTML, or plain text."
+        },
+        "unitId": {
+          "type": "string",
+          "description": "Reference to the Unit this topic belongs to. (Relationship: Unit 1:N Topic)"
+        },
+        "order": {
+          "type": "number",
+          "description": "The numerical order of the topic within its parent unit."
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp indicating when the topic record was created.",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Timestamp indicating when the topic record was last updated.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "description",
+        "content",
+        "unitId",
+        "order",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "LearningSession": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "LearningSession",
+      "type": "object",
+      "description": "Represents an AI-generated interactive study session for a specific topic, personalized for a student.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the LearningSession entity."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to the UserProfile for whom this session was generated. (Relationship: UserProfile 1:N LearningSession)"
+        },
+        "topicId": {
+          "type": "string",
+          "description": "Reference to the Topic this session covers. (Relationship: Topic 1:N LearningSession)"
+        },
+        "title": {
+          "type": "string",
+          "description": "A title generated for the learning session (e.g., 'Deep Dive into Normalization')."
+        },
+        "generatedExplanation": {
+          "type": "string",
+          "description": "AI-generated short explanation or summary of the topic."
+        },
+        "keyPoints": {
+          "type": "array",
+          "description": "A list of AI-generated key points or takeaways from the topic.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "importantDefinitions": {
+          "type": "string",
+          "description": "A JSON string representing an array of objects, where each object contains a 'term' and its 'definition' (e.g., '[{\"term\": \"Normalization\", \"definition\": \"...\"}]')."
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp indicating when the learning session was generated.",
+          "format": "date-time"
+        },
+        "completedAt": {
+          "type": "string",
+          "description": "Timestamp indicating when the student marked the session as completed.",
+          "format": "date-time"
+        },
+        "status": {
+          "type": "string",
+          "description": "The current status of the learning session (e.g., 'started', 'completed', 'skipped', 'pending')."
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "topicId",
+        "title",
+        "generatedExplanation",
+        "keyPoints",
+        "importantDefinitions",
+        "createdAt",
+        "status"
+      ]
+    },
+    "Question": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Question",
+      "type": "object",
+      "description": "Represents an individual question generated for quizzes, recall tests, or memory games.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Question entity."
+        },
+        "topicId": {
+          "type": "string",
+          "description": "Reference to the Topic this question is associated with. (Relationship: Topic 1:N Question)"
+        },
+        "type": {
+          "type": "string",
+          "description": "The type of question (e.g., 'MCQ', 'ShortAnswer', 'Flashcard', 'FillInTheBlank', 'ConceptMatching', 'SequenceRecall')."
+        },
+        "questionText": {
+          "type": "string",
+          "description": "The text of the question, prompt, or flashcard front."
+        },
+        "options": {
+          "type": "array",
+          "description": "An array of possible answer options for MCQ, elements for matching, or choices for fill-in-the-blank.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "correctAnswer": {
+          "type": "string",
+          "description": "The correct answer to the question. For MCQs, this would be the text of the correct option. For matching, a JSON string representing correct pairs. For flashcards, the back of the card."
+        },
+        "explanation": {
+          "type": "string",
+          "description": "An explanation or rationale for the correct answer, displayed after submission."
+        },
+        "difficulty": {
+          "type": "string",
+          "description": "The perceived difficulty level of the question (e.g., 'easy', 'medium', 'hard', 'adaptive')."
+        },
+        "generatedByAI": {
+          "type": "boolean",
+          "description": "Indicates if the question was generated by the AI module (true) or uploaded manually by an admin (false)."
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp indicating when the question was created.",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Timestamp indicating when the question was last updated.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "topicId",
+        "type",
+        "questionText",
+        "difficulty",
+        "generatedByAI",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AssessmentAttempt": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "AssessmentAttempt",
+      "type": "object",
+      "description": "Records a student's attempt at any form of assessment or learning activity (quiz, recall test, memory game, practice session).",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the AssessmentAttempt entity."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to the UserProfile who made this attempt. (Relationship: UserProfile 1:N AssessmentAttempt)"
+        },
+        "topicId": {
+          "type": "string",
+          "description": "Optional reference to the Topic if this assessment focuses on a single topic. (Relationship: Topic 1:N AssessmentAttempt)"
+        },
+        "subjectId": {
+          "type": "string",
+          "description": "Optional reference to the Subject if this assessment covers a full subject. (Relationship: Subject 1:N AssessmentAttempt)"
+        },
+        "type": {
+          "type": "string",
+          "description": "The type of assessment or activity (e.g., 'Quiz', 'RecallTest', 'MemoryGame', 'SubjectPractice')."
+        },
+        "startTime": {
+          "type": "string",
+          "description": "Timestamp when the assessment attempt began.",
+          "format": "date-time"
+        },
+        "endTime": {
+          "type": "string",
+          "description": "Timestamp when the assessment attempt ended.",
+          "format": "date-time"
+        },
+        "score": {
+          "type": "number",
+          "description": "The numerical score obtained by the student in this attempt."
+        },
+        "totalQuestions": {
+          "type": "number",
+          "description": "The total number of questions presented in this assessment."
+        },
+        "correctAnswersCount": {
+          "type": "number",
+          "description": "The number of questions answered correctly in this assessment."
+        },
+        "accuracy": {
+          "type": "number",
+          "description": "The percentage of correct answers (0-100)."
+        },
+        "totalResponseTimeSeconds": {
+          "type": "number",
+          "description": "The total time taken by the student to complete the assessment, in seconds."
+        },
+        "adaptiveDifficultyApplied": {
+          "type": "boolean",
+          "description": "Indicates if AI adaptive learning logic was applied to adjust question difficulty or selection during this attempt."
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp indicating when this assessment attempt record was created.",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Timestamp indicating when this assessment attempt record was last updated.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "type",
+        "startTime",
+        "endTime",
+        "score",
+        "totalQuestions",
+        "correctAnswersCount",
+        "accuracy",
+        "totalResponseTimeSeconds",
+        "adaptiveDifficultyApplied",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "QuestionResponse": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "QuestionResponse",
+      "type": "object",
+      "description": "Details a student's answer and performance for a single question within an assessment attempt.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the QuestionResponse entity."
+        },
+        "assessmentAttemptId": {
+          "type": "string",
+          "description": "Reference to the AssessmentAttempt this response belongs to. (Relationship: AssessmentAttempt 1:N QuestionResponse)"
+        },
+        "questionId": {
+          "type": "string",
+          "description": "Reference to the Question that was answered. (Relationship: Question 1:N QuestionResponse)"
+        },
+        "userAnswerText": {
+          "type": "string",
+          "description": "The student's submitted answer in text format (for short answer, fill-in-the-blank, etc.)."
+        },
+        "userAnswerOptions": {
+          "type": "array",
+          "description": "An array of strings representing the options selected by the user (for MCQs, matching, etc.).",
+          "items": {
+            "type": "string"
+          }
+        },
+        "isCorrect": {
+          "type": "boolean",
+          "description": "Indicates whether the student's answer was correct (true) or incorrect (false)."
+        },
+        "responseTimeMilliseconds": {
+          "type": "number",
+          "description": "The time taken by the student to answer this specific question, in milliseconds."
+        },
+        "difficultyAtAttempt": {
+          "type": "string",
+          "description": "The difficulty level of the question when it was presented to the student for this specific attempt."
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp indicating when this question response record was created.",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Timestamp indicating when this question response record was last updated.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "assessmentAttemptId",
+        "questionId",
+        "isCorrect",
+        "responseTimeMilliseconds",
+        "difficultyAtAttempt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "LearningProgress": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "LearningProgress",
+      "type": "object",
+      "description": "Tracks a student's cumulative performance and mastery level for a specific topic, enabling adaptive learning.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the LearningProgress entity."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to the UserProfile this progress record belongs to. (Relationship: UserProfile 1:N LearningProgress)"
+        },
+        "topicId": {
+          "type": "string",
+          "description": "Reference to the Topic this progress record is for. (Relationship: Topic 1:N LearningProgress)"
+        },
+        "masteryScore": {
+          "type": "number",
+          "description": "A numerical score (0-100) reflecting the user's current mastery of this topic, calculated by AI."
+        },
+        "lastAttemptDate": {
+          "type": "string",
+          "description": "The timestamp of the most recent learning activity or assessment attempt related to this topic.",
+          "format": "date-time"
+        },
+        "totalAttempts": {
+          "type": "number",
+          "description": "The total number of times the user has engaged with activities (sessions, quizzes) for this topic."
+        },
+        "averageScore": {
+          "type": "number",
+          "description": "The average score across all assessment attempts for this topic."
+        },
+        "weakAreasIdentified": {
+          "type": "array",
+          "description": "A list of specific sub-concepts or areas within the topic where the AI has identified the user struggles.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "currentAdaptiveDifficulty": {
+          "type": "string",
+          "description": "The current adaptive difficulty level recommended by AI for this user when interacting with this topic (e.g., 'easy', 'medium', 'hard')."
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Timestamp indicating when this progress record was last updated by the adaptive learning engine.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "topicId",
+        "masteryScore",
+        "lastAttemptDate",
+        "totalAttempts",
+        "averageScore",
+        "currentAdaptiveDifficulty",
+        "updatedAt"
+      ]
+    },
+    "RevisionSchedule": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "RevisionSchedule",
+      "type": "object",
+      "description": "Manages AI-driven revision plans for individual topics, personalized for each student.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the RevisionSchedule entity."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to the UserProfile for whom this revision is scheduled. (Relationship: UserProfile 1:N RevisionSchedule)"
+        },
+        "topicId": {
+          "type": "string",
+          "description": "Reference to the Topic that is scheduled for revision. (Relationship: Topic 1:N RevisionSchedule)"
+        },
+        "scheduledDate": {
+          "type": "string",
+          "description": "The specific date and time when this revision is scheduled to occur.",
+          "format": "date-time"
+        },
+        "status": {
+          "type": "string",
+          "description": "The current status of the revision (e.g., 'pending', 'completed', 'skipped', 'overdue')."
+        },
+        "isRecommendedByAI": {
+          "type": "boolean",
+          "description": "Indicates if this revision entry was automatically scheduled and recommended by the adaptive learning AI."
+        },
+        "completedAt": {
+          "type": "string",
+          "description": "Timestamp indicating when the student marked this revision as completed.",
+          "format": "date-time"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp indicating when this revision schedule entry was created.",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Timestamp indicating when this revision schedule entry was last updated.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "topicId",
+        "scheduledDate",
+        "status",
+        "isRecommendedByAI",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous",
+      "google.com"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/users/{userId}",
+        "definition": {
+          "entityName": "UserProfile",
+          "schema": {
+            "$ref": "#/backend/entities/UserProfile"
+          },
+          "description": "Stores individual student profiles."
+        }
+      },
+      {
+        "path": "/users/{userId}/activeSubjects/{subjectId}",
+        "definition": {
+          "entityName": "ActiveSubject",
+          "schema": {
+            "$ref": "#/backend/entities/ActiveSubject"
+          },
+          "description": "Stores subjects the user is currently studying."
+        }
+      },
+      {
+        "path": "/users/{userId}/stats/{statsId}",
+        "definition": {
+          "entityName": "UserStats",
+          "schema": {
+            "$ref": "#/backend/entities/UserStats"
+          },
+          "description": "Stores aggregate metrics for the dashboard."
+        }
+      },
+      {
+        "path": "/adminRoles/{userId}",
+        "definition": {
+          "entityName": "AdminRole",
+          "schema": {
+            "$ref": "#/backend/entities/UserProfile"
+          },
+          "description": "A collection used for Database Access Control (DBAC)."
+        }
+      },
+      {
+        "path": "/subjects/{subjectId}",
+        "definition": {
+          "entityName": "Subject",
+          "schema": {
+            "$ref": "#/backend/entities/Subject"
+          },
+          "description": "Stores academic subjects."
+        }
+      },
+      {
+        "path": "/subjects/{subjectId}/units/{unitId}",
+        "definition": {
+          "entityName": "Unit",
+          "schema": {
+            "$ref": "#/backend/entities/Unit"
+          },
+          "description": "Stores major sections or modules within an academic subject."
+        }
+      },
+      {
+        "path": "/subjects/{subjectId}/units/{unitId}/topics/{topicId}",
+        "definition": {
+          "entityName": "Topic",
+          "schema": {
+            "$ref": "#/backend/entities/Topic"
+          },
+          "description": "Stores the smallest learnable chunks of syllabus content."
+        }
+      },
+      {
+        "path": "/subjects/{subjectId}/units/{unitId}/topics/{topicId}/questions/{questionId}",
+        "definition": {
+          "entityName": "Question",
+          "schema": {
+            "$ref": "#/backend/entities/Question"
+          },
+          "description": "Stores individual questions generated for quizzes and assessments."
+        }
+      },
+      {
+        "path": "/users/{userId}/learningSessions/{sessionId}",
+        "definition": {
+          "entityName": "LearningSession",
+          "schema": {
+            "$ref": "#/backend/entities/LearningSession"
+          },
+          "description": "Stores AI-generated, personalized study sessions for a student."
+        }
+      },
+      {
+        "path": "/users/{userId}/assessmentAttempts/{attemptId}",
+        "definition": {
+          "entityName": "AssessmentAttempt",
+          "schema": {
+            "$ref": "#/backend/entities/AssessmentAttempt"
+          },
+          "description": "Records a student's attempt at any assessment or learning activity."
+        }
+      },
+      {
+        "path": "/users/{userId}/assessmentAttempts/{attemptId}/questionResponses/{responseId}",
+        "definition": {
+          "entityName": "QuestionResponse",
+          "schema": {
+            "$ref": "#/backend/entities/QuestionResponse"
+          },
+          "description": "Details a student's answer for a single question within an assessment attempt."
+        }
+      },
+      {
+        "path": "/users/{userId}/learningProgress/{progressId}",
+        "definition": {
+          "entityName": "LearningProgress",
+          "schema": {
+            "$ref": "#/backend/entities/LearningProgress"
+          },
+          "description": "Tracks a student's cumulative performance and mastery level for a specific topic."
+        }
+      },
+      {
+        "path": "/users/{userId}/revisionSchedules/{scheduleId}",
+        "definition": {
+          "entityName": "RevisionSchedule",
+          "schema": {
+            "$ref": "#/backend/entities/RevisionSchedule"
+          },
+          "description": "Manages AI-driven revision plans for individual topics."
+        }
+      }
+    ]
+  }
+}

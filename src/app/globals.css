@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 15% 95%;
+    --foreground: 210 50% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 210 50% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 50% 10%;
+    --primary: 210 50% 45%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 20% 90%;
+    --secondary-foreground: 210 50% 10%;
+    --muted: 210 10% 90%;
+    --muted-foreground: 210 10% 40%;
+    --accent: 240 60% 65%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 210 20% 85%;
+    --input: 210 20% 85%;
+    --ring: 210 50% 45%;
+    --radius: 0.75rem;
+  }
+  .dark {
+    --background: 222 39% 7%; /* 0B0F19 */
+    --foreground: 210 10% 95%;
+    --card: 222 39% 11%;
+    --card-foreground: 210 10% 95%;
+    --popover: 222 39% 11%;
+    --popover-foreground: 210 10% 95%;
+    --primary: 258 90% 66%; /* Electric Violet 8B5CF6 */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 30% 15%;
+    --secondary-foreground: 210 10% 95%;
+    --muted: 210 30% 15%;
+    --muted-foreground: 210 10% 60%;
+    --accent: 160 84% 39%; /* Emerald Neon 10B981 */
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 100%; /* For use with opacity like border-border/10 */
+    --input: 210 30% 20%;
+    --ring: 258 90% 66%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-headline;
+  }
+}
+
+@layer utilities {
+  .text-shimmer {
+    @apply bg-gradient-to-r from-foreground via-primary to-foreground bg-clip-text text-transparent;
+  }
+}

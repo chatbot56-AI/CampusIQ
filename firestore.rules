@@ -1,0 +1,80 @@
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    /**
+     * CAMPUSIQ SECURITY RULES DOCUMENTATION
+     */
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isExistingOwner(userId) {
+      return resource != null && isOwner(userId);
+    }
+
+    function isAdmin() {
+      return isSignedIn() && exists(/databases/$(database)/documents/adminRoles/$(request.auth.uid));
+    }
+
+    match /adminRoles/{userId} {
+      allow get: if isSignedIn();
+      allow list: if isAdmin();
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /users/{userId} {
+      allow get, list: if isOwner(userId);
+      allow create: if isOwner(userId) && request.resource.data.id == userId;
+      allow update: if isExistingOwner(userId) && request.resource.data.id == resource.data.id;
+      allow delete: if isExistingOwner(userId);
+
+      match /{document=**} {
+        allow read, write: if isOwner(userId);
+      }
+    }
+
+    match /users/{userId}/studyTime {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+
+    match /users/{userId}/studyTime/lifetime {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+
+    match /users/{userId}/studyTime/dailyLog/{date} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+
+    // MASTERY CALCULATION — allow authenticated user to read/write their own progress docs
+    match /users/{userId}/progress/{topicId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+
+    match /subjects/{subjectId} {
+      allow get, list: if true;
+      allow write: if isSignedIn();
+
+      match /units/{unitId} {
+        allow get, list: if true;
+        allow write: if isSignedIn();
+
+        match /topics/{topicId} {
+          allow get, list: if true;
+          allow write: if isSignedIn();
+
+          match /questions/{questionId} {
+            allow get, list: if true;
+            allow write: if isSignedIn();
+          }
+        }
+      }
+    }
+  }
+}
